@@ -13,31 +13,29 @@
     min-height: 100vh;
     padding: 20px;
   }
-  .container { max-width: 1000px; margin: 0 auto; }
-  .header { text-align: center; margin-bottom: 30px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 24px; }
   .header h1 {
-    font-size: 36px;
+    font-size: 32px;
     background: linear-gradient(90deg, #00d9ff, #a78bfa, #f472b6);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 8px;
     font-weight: 800;
   }
-  .header p { color: #8b8ba7; font-size: 14px; }
+  .header p { color: #8b8ba7; font-size: 13px; margin-top: 4px; }
   .card {
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 20px;
-    padding: 28px;
-    margin-bottom: 20px;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 18px;
     backdrop-filter: blur(10px);
   }
   .card-title {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     color: #00d9ff;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -45,42 +43,42 @@
   .card-title::before {
     content: '';
     width: 4px;
-    height: 20px;
+    height: 18px;
     background: linear-gradient(180deg, #00d9ff, #a78bfa);
     border-radius: 2px;
   }
-  .form-group { margin-bottom: 18px; }
+  .form-group { margin-bottom: 14px; }
   label {
     display: block;
     color: #a0a0b8;
-    margin-bottom: 6px;
-    font-size: 13px;
+    margin-bottom: 5px;
+    font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
   input[type="text"] {
     width: 100%;
-    padding: 12px 16px;
+    padding: 10px 14px;
     background: rgba(0,0,0,0.3);
     border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 10px;
+    border-radius: 9px;
     color: #e0e0e0;
-    font-size: 14px;
+    font-size: 13px;
     transition: all 0.2s;
   }
   input[type="text"]:focus {
     outline: none;
     border-color: #00d9ff;
-    box-shadow: 0 0 0 3px rgba(0,217,255,0.1);
+    box-shadow: 0 0 0 3px rgba(0,217,255,0.12);
   }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
   .btn {
-    padding: 12px 24px;
+    padding: 10px 18px;
     border: none;
-    border-radius: 10px;
-    font-size: 14px;
+    border-radius: 9px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
@@ -90,26 +88,23 @@
     background: linear-gradient(135deg, #00d9ff, #a78bfa);
     color: #0f0c29;
   }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,217,255,0.3);
-  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,217,255,0.3); }
   .btn-secondary {
     background: rgba(255,255,255,0.1);
     color: #e0e0e0;
     border: 1px solid rgba(255,255,255,0.15);
   }
-  .btn-secondary:hover { background: rgba(255,255,255,0.15); }
-  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.16); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
   .status {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 18px;
+    font-size: 11px;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   .status.ok { background: rgba(52,211,153,0.15); color: #34d399; }
   .status.warn { background: rgba(251,191,36,0.15); color: #fbbf24; }
@@ -125,43 +120,41 @@
     background: #0a0a14;
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 12px;
-    padding: 20px;
+    padding: 18px;
     font-family: 'Fira Code', 'Courier New', monospace;
-    font-size: 13px;
-    line-height: 1.8;
+    font-size: 12px;
+    line-height: 1.7;
     white-space: pre-wrap;
     word-break: break-all;
-    color: #e0e0e0;
   }
   .live-box .key { color: #a78bfa; }
   .live-box .val { color: #86efac; }
   .live-box .err { color: #f87171; }
   .toast {
     position: fixed;
-    bottom: 30px;
+    bottom: 24px;
     left: 50%;
     transform: translateX(-50%) translateY(100px);
     background: rgba(52,211,153,0.95);
     color: #0a0a14;
-    padding: 12px 24px;
+    padding: 11px 22px;
     border-radius: 10px;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
     transition: transform 0.3s;
     z-index: 9999;
-    box-shadow: 0 8px 32px rgba(52,211,153,0.3);
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.error { background: rgba(248,113,113,0.95); }
-  .len-badge {
+  .badge {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 2px 7px;
     background: rgba(0,217,255,0.15);
     color: #00d9ff;
-    border-radius: 6px;
-    font-size: 11px;
+    border-radius: 5px;
+    font-size: 10px;
     font-weight: 700;
-    margin-left: 6px;
+    margin-left: 5px;
   }
 </style>
 </head>
@@ -169,23 +162,23 @@
 <div class="container">
   <div class="header">
     <h1>🔥 URL Hook Manager</h1>
-    <p>Live URL replacement — saved permanently on cloud</p>
+    <p>Live URL replacement — saved on cloud</p>
   </div>
 
   <div class="card">
     <div class="card-title">URL Configuration</div>
     <div class="row">
       <div class="form-group">
-        <label>OLD URL (Game) <span class="len-badge" id="oldLen">0</span></label>
-        <input type="text" id="oldUrl" placeholder="https://nayakmod.in/connect">
+        <label>OLD URL (Game) <span class="badge" id="oldLen">0</span></label>
+        <input type="text" id="oldUrl" placeholder="https://bgmixpower.vpspanel.space/connect">
       </div>
       <div class="form-group">
-        <label>NEW URL (Your) <span class="len-badge" id="newLen">0</span></label>
+        <label>NEW URL (Your) <span class="badge" id="newLen">0</span></label>
         <input type="text" id="newUrl" placeholder="https://venomkey.com/connect">
       </div>
     </div>
-    <div id="lengthStatus" class="status">Checking...</div>
-    <div class="btn-row" style="margin-top: 16px;">
+    <div id="lengthStatus" class="status">Enter URLs...</div>
+    <div class="btn-row" style="margin-top: 12px;">
       <button class="btn btn-primary" onclick="saveOnline()">💾 Save Online</button>
       <button class="btn btn-secondary" onclick="loadFromCloud()">🔄 Load from Cloud</button>
     </div>
@@ -195,16 +188,6 @@
     <div class="card-title">Live Status</div>
     <div class="live-box" id="liveBox">Loading...</div>
   </div>
-
-  <div class="card">
-    <div class="card-title">How It Works</div>
-    <div class="live-box">
-<span class="key">1.</span> <span class="val">Save URL online</span> — data cloud pe save hota hai
-<span class="key">2.</span> <span class="val">Main.cpp</span> — app start pe cloud se URL fetch karta hai
-<span class="key">3.</span> <span class="val">strlen hook</span> — URL replace karta hai
-<span class="key">4.</span> <span class="val">Logcat</span> — sab kuch live me dikhta hai
-    </div>
-  </div>
 </div>
 
 <div class="toast" id="toast">Saved!</div>
@@ -213,11 +196,8 @@
 const API_URL = '/api/config';
 
 function extractHost(url) {
-  try {
-    return new URL(url).hostname;
-  } catch (e) {
-    return url.replace(/^https?:\/\//, '').split('/')[0];
-  }
+  try { return new URL(url).hostname; }
+  catch (e) { return url.replace(/^https?:\/\//, '').split('/')[0]; }
 }
 
 function updateStatus() {
@@ -233,31 +213,27 @@ function updateStatus() {
 
   if (!oldUrl || !newUrl) {
     status.className = 'status warn';
-    status.textContent = '⚠️ Enter both URLs';
-    return;
-  }
-
-  if (newUrl.length > oldUrl.length || newHost.length > oldHost.length) {
+    status.textContent = 'Enter both URLs';
+  } else if (newUrl.length > oldUrl.length || newHost.length > oldHost.length) {
     status.className = 'status err';
-    status.textContent = `❌ NEW (${newUrl.length}) > OLD (${oldUrl.length}) — replace will FAIL`;
+    status.textContent = `❌ NEW (${newUrl.length}) > OLD (${oldUrl.length}) — use shorter NEW`;
   } else if (newUrl.length === oldUrl.length) {
     status.className = 'status warn';
-    status.textContent = `⚠️ Same length (${newUrl.length}) — tight but works`;
+    status.textContent = `⚠️ Same length (${newUrl.length}) — tight`;
   } else {
     status.className = 'status ok';
-    status.textContent = `✅ NEW (${newUrl.length}) < OLD (${oldUrl.length}) — replace will work`;
+    status.textContent = `✅ NEW (${newUrl.length}) < OLD (${oldUrl.length}) — works`;
   }
 
-  updateLiveStatus(oldUrl, newUrl, oldHost, newHost);
+  updateLive(oldUrl, newUrl, oldHost, newHost);
 }
 
-function updateLiveStatus(oldUrl, newUrl, oldHost, newHost) {
+function updateLive(oldUrl, newUrl, oldHost, newHost) {
   const live = document.getElementById('liveBox');
   if (!oldUrl || !newUrl) {
     live.innerHTML = '<span class="key">Status:</span> <span class="err">Enter URLs</span>';
     return;
   }
-
   live.innerHTML = `
 <span class="key">OLD URL:</span>  <span class="val">${oldUrl}</span>
 <span class="key">NEW URL:</span>  <span class="val">${newUrl}</span>
@@ -273,11 +249,7 @@ function updateLiveStatus(oldUrl, newUrl, oldHost, newHost) {
 async function saveOnline() {
   const oldUrl = document.getElementById('oldUrl').value.trim();
   const newUrl = document.getElementById('newUrl').value.trim();
-
-  if (!oldUrl || !newUrl) {
-    showToast('❌ Enter both URLs', true);
-    return;
-  }
+  if (!oldUrl || !newUrl) return showToast('❌ Enter both URLs', true);
 
   try {
     const res = await fetch(API_URL, {
@@ -285,51 +257,39 @@ async function saveOnline() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ old_url: oldUrl, new_url: newUrl })
     });
-
-    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
     showToast('💾 Saved online!');
-    console.log('Saved:', data);
   } catch (e) {
     showToast('❌ Save failed: ' + e.message, true);
-    console.error(e);
   }
 }
 
 async function loadFromCloud() {
   try {
     const res = await fetch(API_URL);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-
+    if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
     if (data.old_url) document.getElementById('oldUrl').value = data.old_url;
     if (data.new_url) document.getElementById('newUrl').value = data.new_url;
-
     updateStatus();
     showToast('🔄 Loaded from cloud');
   } catch (e) {
     showToast('❌ Load failed: ' + e.message, true);
-    console.error(e);
   }
 }
 
-function showToast(msg, isError) {
-  const toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.className = 'toast show' + (isError ? ' error' : '');
-  setTimeout(() => {
-    toast.className = 'toast';
-  }, 3000);
+function showToast(msg, isErr) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isErr ? ' error' : '');
+  setTimeout(() => t.className = 'toast', 2800);
 }
 
-// Event listeners
 document.getElementById('oldUrl').addEventListener('input', updateStatus);
 document.getElementById('newUrl').addEventListener('input', updateStatus);
 
-// Load on startup
-window.addEventListener('DOMContentLoaded', () => {
-  loadFromCloud();
-});
+window.addEventListener('DOMContentLoaded', loadFromCloud);
 </script>
 </body>
 </html>
