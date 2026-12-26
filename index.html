@@ -97,12 +97,12 @@
     <div class="card-title">URL Configuration</div>
     <div class="row">
       <div class="form-group">
-        <label>OLD URL (Game) <span class="badge" id="oldLen">0</span></label>
-        <input type="text" id="oldUrl" placeholder="https://bgmixpower.vpspanel.space/connect">
+        <label>OLD URL <span class="badge" id="oldLen">0</span></label>
+        <input type="text" id="oldUrl" placeholder="Enter old URL...">
       </div>
       <div class="form-group">
-        <label>NEW URL (Your) <span class="badge" id="newLen">0</span></label>
-        <input type="text" id="newUrl" placeholder="https://venomkey.com/connect">
+        <label>NEW URL <span class="badge" id="newLen">0</span></label>
+        <input type="text" id="newUrl" placeholder="Enter new URL...">
       </div>
     </div>
     <div id="lengthStatus" class="status">Enter URLs...</div>
@@ -195,9 +195,9 @@ async function loadFromCloud() {
   try {
     const res = await fetch(`${API_URL}?t=${Date.now()}`, { cache: 'no-store' });
     const data = await parseApiResponse(res);
-    if (data.old_url) document.getElementById('oldUrl').value = data.old_url;
-    if (data.new_url) document.getElementById('newUrl').value = data.new_url;
-    updateStatus(`loaded (${data.updated_at || 'ok'})`);
+    document.getElementById('oldUrl').value = data.old_url || '';
+    document.getElementById('newUrl').value = data.new_url || '';
+    updateStatus(`loaded (${data.updated_at || 'empty'})`);
     showToast('Loaded from cloud');
   } catch (e) {
     updateStatus('ERROR: ' + e.message);
