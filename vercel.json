@@ -1,6 +1,6 @@
 {
-  "name": "runtime-url",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module"
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" }
+  ]
 }
