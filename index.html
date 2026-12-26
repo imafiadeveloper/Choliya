@@ -3,165 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔥 URL Hook Manager</title>
+<title>URL Hook Manager</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI', system-ui, sans-serif;
     background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-    color: #e0e0e0;
-    min-height: 100vh;
-    padding: 20px;
+    color: #e0e0e0; min-height: 100vh; padding: 20px;
   }
   .container { max-width: 900px; margin: 0 auto; }
   .header { text-align: center; margin-bottom: 24px; }
   .header h1 {
-    font-size: 32px;
+    font-size: 32px; font-weight: 800;
     background: linear-gradient(90deg, #00d9ff, #a78bfa, #f472b6);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 800;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .header p { color: #8b8ba7; font-size: 13px; margin-top: 4px; }
   .card {
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 18px;
-    padding: 22px;
-    margin-bottom: 18px;
-    backdrop-filter: blur(10px);
+    border-radius: 18px; padding: 22px; margin-bottom: 18px;
   }
   .card-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #00d9ff;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-size: 15px; font-weight: 700; color: #00d9ff;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
   }
   .card-title::before {
-    content: '';
-    width: 4px;
-    height: 18px;
-    background: linear-gradient(180deg, #00d9ff, #a78bfa);
-    border-radius: 2px;
+    content: ''; width: 4px; height: 18px;
+    background: linear-gradient(180deg, #00d9ff, #a78bfa); border-radius: 2px;
   }
   .form-group { margin-bottom: 14px; }
   label {
-    display: block;
-    color: #a0a0b8;
-    margin-bottom: 5px;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    display: block; color: #a0a0b8; margin-bottom: 5px;
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
   }
   input[type="text"] {
-    width: 100%;
-    padding: 10px 14px;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 9px;
-    color: #e0e0e0;
-    font-size: 13px;
-    transition: all 0.2s;
+    width: 100%; padding: 10px 14px; background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 9px;
+    color: #e0e0e0; font-size: 13px;
   }
   input[type="text"]:focus {
-    outline: none;
-    border-color: #00d9ff;
+    outline: none; border-color: #00d9ff;
     box-shadow: 0 0 0 3px rgba(0,217,255,0.12);
   }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
   .btn {
-    padding: 10px 18px;
-    border: none;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-transform: uppercase;
+    padding: 10px 18px; border: none; border-radius: 9px;
+    font-size: 13px; font-weight: 700; cursor: pointer; text-transform: uppercase;
   }
-  .btn-primary {
-    background: linear-gradient(135deg, #00d9ff, #a78bfa);
-    color: #0f0c29;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,217,255,0.3); }
+  .btn-primary { background: linear-gradient(135deg, #00d9ff, #a78bfa); color: #0f0c29; }
   .btn-secondary {
-    background: rgba(255,255,255,0.1);
-    color: #e0e0e0;
+    background: rgba(255,255,255,0.1); color: #e0e0e0;
     border: 1px solid rgba(255,255,255,0.15);
   }
-  .btn-secondary:hover { background: rgba(255,255,255,0.16); }
-  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
   .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 18px;
-    font-size: 11px;
-    font-weight: 600;
-    margin-bottom: 6px;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 18px; font-size: 11px; font-weight: 600;
   }
   .status.ok { background: rgba(52,211,153,0.15); color: #34d399; }
-  .status.warn { background: rgba(251,191,36,0.15); color: #fbbf24; }
   .status.err { background: rgba(248,113,113,0.15); color: #f87171; }
-  .status::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-  }
   .live-box {
-    background: #0a0a14;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    padding: 18px;
-    font-family: 'Fira Code', 'Courier New', monospace;
-    font-size: 12px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    word-break: break-all;
+    background: #0a0a14; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 18px; font-family: monospace;
+    font-size: 12px; line-height: 1.7; white-space: pre-wrap; word-break: break-all;
   }
-  .live-box .key { color: #a78bfa; }
-  .live-box .val { color: #86efac; }
-  .live-box .err { color: #f87171; }
+  .key { color: #a78bfa; } .val { color: #86efac; }
   .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
+    position: fixed; bottom: 24px; left: 50%;
     transform: translateX(-50%) translateY(100px);
-    background: rgba(52,211,153,0.95);
-    color: #0a0a14;
-    padding: 11px 22px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 13px;
-    transition: transform 0.3s;
-    z-index: 9999;
+    background: rgba(52,211,153,0.95); color: #0a0a14;
+    padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    transition: transform 0.3s; z-index: 9999;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.error { background: rgba(248,113,113,0.95); }
   .badge {
-    display: inline-block;
-    padding: 2px 7px;
-    background: rgba(0,217,255,0.15);
-    color: #00d9ff;
-    border-radius: 5px;
-    font-size: 10px;
-    font-weight: 700;
-    margin-left: 5px;
+    display: inline-block; padding: 2px 7px;
+    background: rgba(0,217,255,0.15); color: #00d9ff;
+    border-radius: 5px; font-size: 10px; font-weight: 700; margin-left: 5px;
   }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <h1>🔥 URL Hook Manager</h1>
+    <h1>URL Hook Manager</h1>
     <p>Live URL replacement — saved on cloud</p>
   </div>
 
@@ -178,9 +106,9 @@
       </div>
     </div>
     <div id="lengthStatus" class="status">Enter URLs...</div>
-    <div class="btn-row" style="margin-top: 12px;">
-      <button class="btn btn-primary" onclick="saveOnline()">💾 Save Online</button>
-      <button class="btn btn-secondary" onclick="loadFromCloud()">🔄 Load from Cloud</button>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="saveBtn" onclick="saveOnline()">Save Online</button>
+      <button class="btn btn-secondary" id="loadBtn" onclick="loadFromCloud()">Load from Cloud</button>
     </div>
   </div>
 
@@ -200,10 +128,9 @@ function extractHost(url) {
   catch (e) { return url.replace(/^https?:\/\//, '').split('/')[0]; }
 }
 
-function updateStatus() {
+function updateStatus(extraMeta = '') {
   const oldUrl = document.getElementById('oldUrl').value.trim();
   const newUrl = document.getElementById('newUrl').value.trim();
-
   document.getElementById('oldLen').textContent = oldUrl.length;
   document.getElementById('newLen').textContent = newUrl.length;
 
@@ -212,70 +139,71 @@ function updateStatus() {
   const newHost = extractHost(newUrl);
 
   if (!oldUrl || !newUrl) {
-    status.className = 'status warn';
+    status.className = 'status';
     status.textContent = 'Enter both URLs';
   } else if (newUrl.length > oldUrl.length || newHost.length > oldHost.length) {
     status.className = 'status err';
-    status.textContent = `❌ NEW (${newUrl.length}) > OLD (${oldUrl.length}) — use shorter NEW`;
-  } else if (newUrl.length === oldUrl.length) {
-    status.className = 'status warn';
-    status.textContent = `⚠️ Same length (${newUrl.length}) — tight`;
+    status.textContent = 'NEW URL too long — use shorter URL';
   } else {
     status.className = 'status ok';
-    status.textContent = `✅ NEW (${newUrl.length}) < OLD (${oldUrl.length}) — works`;
+    status.textContent = 'NEW <= OLD — works';
   }
 
-  updateLive(oldUrl, newUrl, oldHost, newHost);
+  document.getElementById('liveBox').innerHTML =
+    '<span class="key">OLD URL:</span> <span class="val">' + oldUrl + '</span>\n' +
+    '<span class="key">NEW URL:</span> <span class="val">' + newUrl + '</span>\n\n' +
+    '<span class="key">OLD HOST:</span> ' + oldHost + ' (' + oldHost.length + ')\n' +
+    '<span class="key">NEW HOST:</span> ' + newHost + ' (' + newHost.length + ')' +
+    (extraMeta ? '\n<span class="key">STORAGE:</span> ' + extraMeta : '');
 }
 
-function updateLive(oldUrl, newUrl, oldHost, newHost) {
-  const live = document.getElementById('liveBox');
-  if (!oldUrl || !newUrl) {
-    live.innerHTML = '<span class="key">Status:</span> <span class="err">Enter URLs</span>';
-    return;
-  }
-  live.innerHTML = `
-<span class="key">OLD URL:</span>  <span class="val">${oldUrl}</span>
-<span class="key">NEW URL:</span>  <span class="val">${newUrl}</span>
-
-<span class="key">OLD HOST:</span> <span class="val">${oldHost}</span> (${oldHost.length} chars)
-<span class="key">NEW HOST:</span> <span class="val">${newHost}</span> (${newHost.length} chars)
-
-<span class="key">Full URL:</span>  ${newUrl.length <= oldUrl.length ? '✅ replace possible' : '❌ NEW too long'}
-<span class="key">Host:</span>      ${newHost.length <= oldHost.length ? '✅ replace possible' : '❌ NEW too long'}
-  `;
+async function parseApiResponse(res) {
+  const text = await res.text();
+  let data = {};
+  try { data = JSON.parse(text); }
+  catch (e) { throw new Error(`Non-JSON (${res.status}): ${text.slice(0, 120)}`); }
+  if (!res.ok) throw new Error(data.error || data.detail || `HTTP ${res.status}`);
+  return data;
 }
 
 async function saveOnline() {
   const oldUrl = document.getElementById('oldUrl').value.trim();
   const newUrl = document.getElementById('newUrl').value.trim();
-  if (!oldUrl || !newUrl) return showToast('❌ Enter both URLs', true);
+  if (!oldUrl || !newUrl) return showToast('Enter both URLs', true);
 
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true;
   try {
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ old_url: oldUrl, new_url: newUrl })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
-    showToast('💾 Saved online!');
+    const data = await parseApiResponse(res);
+    updateStatus(`${data.storage || 'memory'} (updated ${data.updated_at || 'now'})`);
+    showToast(data.persisted ? 'Saved to Gist!' : 'Saved (memory fallback)');
   } catch (e) {
-    showToast('❌ Save failed: ' + e.message, true);
+    showToast('Save failed: ' + e.message, true);
+  } finally {
+    btn.disabled = false;
   }
 }
 
 async function loadFromCloud() {
+  const btn = document.getElementById('loadBtn');
+  btn.disabled = true;
   try {
-    const res = await fetch(API_URL);
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
+    const res = await fetch(`${API_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    const data = await parseApiResponse(res);
     if (data.old_url) document.getElementById('oldUrl').value = data.old_url;
     if (data.new_url) document.getElementById('newUrl').value = data.new_url;
-    updateStatus();
-    showToast('🔄 Loaded from cloud');
+    updateStatus(`loaded (${data.updated_at || 'ok'})`);
+    showToast('Loaded from cloud');
   } catch (e) {
-    showToast('❌ Load failed: ' + e.message, true);
+    updateStatus('ERROR: ' + e.message);
+    showToast('Load failed: ' + e.message, true);
+  } finally {
+    btn.disabled = false;
   }
 }
 
@@ -286,9 +214,8 @@ function showToast(msg, isErr) {
   setTimeout(() => t.className = 'toast', 2800);
 }
 
-document.getElementById('oldUrl').addEventListener('input', updateStatus);
-document.getElementById('newUrl').addEventListener('input', updateStatus);
-
+document.getElementById('oldUrl').addEventListener('input', () => updateStatus());
+document.getElementById('newUrl').addEventListener('input', () => updateStatus());
 window.addEventListener('DOMContentLoaded', loadFromCloud);
 </script>
 </body>
