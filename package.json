@@ -1,8 +1,9 @@
 {
-  "name": "urlhook-manager",
+  "name": "runtime-url",
   "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@vercel/kv": "^3.0.0"
+  "type": "module",
+  "engines": {
+    "node": "22.x"
   }
 }
