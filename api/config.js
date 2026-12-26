@@ -1,10 +1,10 @@
-const DEFAULT_CONFIG = {
-  old_url: "https://bgmixpower.vpspanel.space/connect",
-  new_url: "https://venomkey.com/connect",
-  updated_at: new Date().toISOString()
+const EMPTY_CONFIG = {
+  old_url: "",
+  new_url: "",
+  updated_at: null
 };
 
-let memoryConfig = { ...DEFAULT_CONFIG };
+let memoryConfig = { ...EMPTY_CONFIG };
 
 async function readBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
@@ -45,9 +45,9 @@ async function loadConfig() {
 
   const parsed = JSON.parse(file.content);
   memoryConfig = {
-    old_url: String(parsed.old_url || DEFAULT_CONFIG.old_url),
-    new_url: String(parsed.new_url || DEFAULT_CONFIG.new_url),
-    updated_at: String(parsed.updated_at || new Date().toISOString())
+    old_url: typeof parsed.old_url === "string" ? parsed.old_url : "",
+    new_url: typeof parsed.new_url === "string" ? parsed.new_url : "",
+    updated_at: parsed.updated_at || null
   };
   return memoryConfig;
 }
